@@ -1,0 +1,13 @@
+{
+  "name": "@vanessa/dialog",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "xstate": "^5.23.0"
+  }
+}

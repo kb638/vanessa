@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Lead {
+  id          String   @id @default(cuid())
+  phone       String   @unique
+  ownerName   String?
+  lastCallId  String?
+  lastPayload Json?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Call {
+  id        String   @id
+  phone     String
+  direction String // OUTBOUND | INBOUND
+  status    String // IN_PROGRESS | DONE
+  outcome   String? // SELLING | NOT_SELLING | LATER | DNC | TIMEOUT
+  location  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Dnc {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  reason    String?
+  source    String?  // 'CALLER_REQUEST' | 'ADMIN' | 'IMPORT'
+  addedBy   String?  // admin/email/user id
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

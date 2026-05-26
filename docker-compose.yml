@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  db:
+    image: postgres:16
+    container_name: vanessa-postgres
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: vanessa
+    ports: ["5432:5432"]
+  redis:
+    image: redis:7
+    container_name: vanessa-redis
+    ports: ["6379:6379"]
